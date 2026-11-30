@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: koji-1009/setup-flutter@158060745e545426c27a6e9814e5c5486a5f7dd8 # v1.4.2
+      - uses: koji-1009/setup-flutter@8f106e1c7792616749847d16dc855d5e5b7c655c # v1.4.3
       - run: dart pub get
       # The examples are analyzed from the root too, once resolved.
       - run: flutter pub get
@@ -40,7 +40,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: koji-1009/setup-flutter@158060745e545426c27a6e9814e5c5486a5f7dd8 # v1.4.2
+      - uses: koji-1009/setup-flutter@8f106e1c7792616749847d16dc855d5e5b7c655c # v1.4.3
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed lib bin tool test example
 
@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: koji-1009/setup-flutter@158060745e545426c27a6e9814e5c5486a5f7dd8 # v1.4.2
+      - uses: koji-1009/setup-flutter@8f106e1c7792616749847d16dc855d5e5b7c655c # v1.4.3
       - run: dart pub get
       - run: dart run tool/gen_messages.dart
       - run: dart run tool/gen_docs.dart
@@ -62,7 +62,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: koji-1009/setup-flutter@158060745e545426c27a6e9814e5c5486a5f7dd8 # v1.4.2
+      - uses: koji-1009/setup-flutter@8f106e1c7792616749847d16dc855d5e5b7c655c # v1.4.3
       - run: dart pub get
       - run: dart test
 
@@ -73,7 +73,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: koji-1009/setup-flutter@158060745e545426c27a6e9814e5c5486a5f7dd8 # v1.4.2
+      - uses: koji-1009/setup-flutter@8f106e1c7792616749847d16dc855d5e5b7c655c # v1.4.3
       - run: dart pub get
       - run: dart run contact_sheet lint --fail example/shop_app
       - run: dart run contact_sheet lint --fail example/notes_app
