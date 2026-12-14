@@ -60,8 +60,7 @@ Future<(Sheet, String)> _export(
   Future<ShotRun> nothing(
     String dir,
     ShotSubject subject, {
-    ShotPlatform platform = ShotPlatform.ios,
-    double pixelRatio = 2,
+    ShotSetup setup = const ShotSetup(),
     void Function(ShotProgress event)? onProgress,
   }) async => ShotRun(id: 'run', dir: dir, shots: const []);
   final (dir: out, missing: _) = await SheetExport(

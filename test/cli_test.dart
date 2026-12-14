@@ -53,11 +53,10 @@ void main() {
   Future<ShotRun> nothing(
     String dir,
     ShotSubject subject, {
-    ShotPlatform platform = ShotPlatform.ios,
-    double pixelRatio = 2,
+    ShotSetup setup = const ShotSetup(),
     void Function(ShotProgress event)? onProgress,
   }) async {
-    ratios.add(pixelRatio);
+    ratios.add(setup.pixelRatio);
     return ShotRun(id: 'run', dir: p.join(dir, 'run'), shots: const []);
   }
 
@@ -473,8 +472,7 @@ edges:
     Future<ShotRun> broken(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.ios,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) => throw StateError('a bug');
     for (final verbose in [false, true]) {

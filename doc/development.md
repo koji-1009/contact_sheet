@@ -36,7 +36,7 @@ Run the generator after changing what it is made from; CI fails while a generate
 | `lib/src/l10n/*.arb` | `dart run tool/gen_messages.dart` |
 | `doc/agent.md` or `doc/manual.md` | `dart run tool/gen_docs.dart` |
 | `lib/src/html/app.js` or `lib/src/html/app.css` | `dart run tool/gen_html.dart` |
-| The pubspec's `version` | `dart run build_runner build` |
+| The pubspec's `version` | The command `lib/src/version.dart` says reproduces it (`dart run build_version@<version>`) |
 | `lib/src/route.dart` or `tool/route_js.dart` | `dart run tool/gen_route_js.dart` |
 
 ## The examples

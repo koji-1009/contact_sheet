@@ -47,11 +47,10 @@ class _Shutter {
   Future<ShotRun> shot(
     String projectDir,
     ShotSubject subject, {
-    ShotPlatform platform = ShotPlatform.android,
-    double pixelRatio = 2,
+    ShotSetup setup = const ShotSetup(),
     void Function(ShotProgress event)? onProgress,
   }) async {
-    asked.add((projectDir, subject, platform));
+    asked.add((projectDir, subject, setup.platform));
     // Fails on the shot it is told to, after the ones before it.
     if (failure case final failure? when asked.length > failAfter) {
       throw failure;
@@ -531,10 +530,10 @@ pages:
     Future<ShotRun> shoot(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.android,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) async {
+      final platform = setup.platform;
       asked.add(platform);
       final run = Directory(p.join(shots.path, 'run-${platform.name}'))
         ..createSync();
@@ -772,8 +771,7 @@ pages:
     Future<ShotRun> shoot(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.android,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) async {
       final run = Directory(p.join(dir, 'run'))..createSync(recursive: true);
@@ -857,8 +855,7 @@ pages:
     Future<ShotRun> shoot(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.android,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) async {
       final run = Directory(p.join(dir, 'run'))..createSync(recursive: true);
@@ -949,8 +946,7 @@ pages:
     Future<ShotRun> shoot(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.android,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) {
       final files = (subject as PreviewFiles).files;
@@ -961,7 +957,7 @@ pages:
           'lib/preview/none.dart has no @Preview.',
         );
       }
-      return shutter.shot(dir, subject, platform: platform);
+      return shutter.shot(dir, subject, setup: setup);
     }
 
     final lines = <String>[];
@@ -1064,11 +1060,10 @@ pages:
     Future<ShotRun> shoot(
       String dir,
       ShotSubject subject, {
-      ShotPlatform platform = ShotPlatform.android,
-      double pixelRatio = 2,
+      ShotSetup setup = const ShotSetup(),
       void Function(ShotProgress event)? onProgress,
     }) async {
-      final run = await shutter.shot(dir, subject, platform: platform);
+      final run = await shutter.shot(dir, subject, setup: setup);
       // home's first Preview not a PNG, its second a broken one.
       final home = run.shots.where((s) => s.file == 'lib/preview/home.dart');
       for (final (i, shot) in home.indexed) {
