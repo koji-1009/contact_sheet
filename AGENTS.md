@@ -31,7 +31,7 @@ Decisions already made; do not reintroduce what they removed:
 | `bin/contact_sheet.dart` | The entry point: nothing but `runCli` |
 | `lib/contact_sheet.dart` | What the package exports |
 | `lib/src/commands.dart` | The commands (`package:args`' `CommandRunner<int>`), exit codes from `package:io`'s `ExitCode` |
-| `lib/src/version.dart` | Generated from the pubspec's `version` by `dart run build_runner build`: `--version` |
+| `lib/src/version.dart` | Generated from the pubspec's `version` by build_version, run on its own: `--version` |
 | `lib/src/sheet.dart` | `sheet.yaml`, read |
 | `lib/src/repo.dart` | Where things are in the target app |
 | `lib/src/export.dart` | The export: the shots (the app's and the sheet package's, at once), made WebP, then `sheet.json`, `index.html`, `images/`, and with `--svg` `map.svg` and `map-dev.svg` |
@@ -64,7 +64,7 @@ Decisions already made; do not reintroduce what they removed:
 - Paths: `package:path` in the command; `/` in anything shared through git.
 - A command line as `dart-lang/skills`' `dart-build-cli-app` has it: `bin/` thin, the logic in `lib/src/`; what it gives on stdout, what went wrong (and the usage, after a wrong use) on stderr; an exit code returned, never `exit()`.
 - A change its users see goes in `CHANGELOG.md`, under the version it comes with.
-- After changing the pubspec's `version`, run `dart run build_runner build`.
+- After changing the pubspec's `version`, run the command `lib/src/version.dart` says reproduces it (`dart run build_version@<version>`). CI runs it with `--check`, the version pinned in `.github/workflows/analyze.yml` alone.
 - After changing `doc/agent.md` or `doc/manual.md`, run `dart run tool/gen_docs.dart`.
 - After changing `lib/src/html/app.js` or `lib/src/html/app.css`, run `dart run tool/gen_html.dart`.
 - After changing `lib/src/route.dart` or `tool/route_js.dart`, run `dart run tool/gen_route_js.dart`: `test/route_test.dart` fails while the JavaScript is not theirs.

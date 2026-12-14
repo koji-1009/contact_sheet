@@ -24,8 +24,7 @@ import 'package:shutter/shutter.dart';
 typedef Shoot = Future<ShotRun> Function(
   String projectDir,
   ShotSubject subject, {
-  ShotPlatform platform,
-  double pixelRatio,
+  ShotSetup setup,
   void Function(ShotProgress event)? onProgress,
 });
 
@@ -346,11 +345,13 @@ class SheetExport {
           final run = await shoot(
             dir,
             PreviewFiles(files),
-            platform: switch (platform) {
-              VariantPlatform.ios => ShotPlatform.ios,
-              VariantPlatform.android => ShotPlatform.android,
-            },
-            pixelRatio: pixelRatio,
+            setup: ShotSetup(
+              platform: switch (platform) {
+                VariantPlatform.ios => ShotPlatform.ios,
+                VariantPlatform.android => ShotPlatform.android,
+              },
+              pixelRatio: pixelRatio,
+            ),
             onProgress: (event) => log(event.message),
           );
           runs.add(run.dir);
